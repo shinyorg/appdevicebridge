@@ -817,8 +817,8 @@ sealed class WebAppHubHandler(HubsBridge bridge, Contracts.HubDefinition definit
         }
         catch (HubRemoteException ex)
         {
-            // the refusal the client reads is the message alone
-            throw new InvalidOperationException(ex.Message, ex);
+            // the refusal the client reads is the message alone - only a HubException carries it across
+            throw new HubException(ex.Message, ex);
         }
     }
 
@@ -850,7 +850,7 @@ sealed class WebAppHubHandler(HubsBridge bridge, Contracts.HubDefinition definit
         }
         catch (HubRemoteException ex)
         {
-            throw new InvalidOperationException(ex.Message, ex);
+            throw new HubException(ex.Message, ex);
         }
     }
 

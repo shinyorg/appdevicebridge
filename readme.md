@@ -58,7 +58,7 @@ app, served from the device itself, updated from your own server, and able to ca
 | `Shiny.AppDeviceBridge.Printing` | the app | `AddPrintingBridge()`: the operating system's own printing — a PDF, image or HTML through AirPrint, Android's print dialog, the Windows spooler or CUPS |
 | `Shiny.AppDeviceBridge.Wifi` | the app | `AddWifiBridge(hotspot: false)`: current network and changes, scan, connect, known networks, radio, hotspot |
 | `Shiny.AppDeviceBridge.Discovery` | the app | `AddDiscoveryBridge(DiscoveryProtocols.All)`: mDNS/Bonjour, SSDP/UPnP, WS-Discovery search, browse, resolve and publish |
-| `Shiny.AppDeviceBridge.Hubs` | the app | `AddHubsBridge(server => server.Http(o => o.DynamicServiceTypes.Add(…)))`: Universal Hubs 3 over Wi-Fi, BLE, Multipeer and Nearby whose logic lives in the web app, so it ships with a web app update |
+| `Shiny.AppDeviceBridge.Hubs` | the app | `AddHubsBridge(server => server.Http(o => o.DynamicServiceTypes.Add(…)))`: Universal Hubs 4 over Wi-Fi, BLE, Multipeer and Nearby whose logic lives in the web app, so it ships with a web app update |
 | `Shiny.AppDeviceBridge.Hubs.Client` | the page | `IHubsBridge`, and `WebAppHub` + `AddWebAppHub<THub>(…)` to write a hub's methods in C# |
 | `Shiny.AppDeviceBridge.AutoUpdate` | the app | `AddWebAppAutoUpdate()`: web app updates while the app is closed, from a Shiny.Jobs check and Shiny.Net.Http background transfers, verified and served next launch |
 | `Shiny.AppDeviceBridge.Push` | the app | `AddPushBridge()`: register, unregister, token, tags, and optionally push payloads for the web app |
@@ -807,7 +807,7 @@ Android; the Access Wi-Fi Information and Hotspot Configuration entitlements on 
   `CHANGE_WIFI_MULTICAST_STATE`.
 
 **Hubs** (`Shiny.AppDeviceBridge.Hubs`, added by `AddHubsBridge(server => …)`): Universal Hubs the web app defines,
-starts and answers, on Universal Hubs 3. The app serves them over Wi-Fi on its own server, Bluetooth LE, and Multipeer or
+starts and answers, on Universal Hubs 4. The app serves them over Wi-Fi on its own server, Bluetooth LE, and Multipeer or
 Nearby when it adds them; other devices connect with an ordinary Universal Hubs client, by the hub's name, and every call
 reaches the web app as the native call `hub:{name}`, answered by the page while it's open.
 - **A hub is its name.** Wi-Fi serves every web app hub, under its `serviceType` or the app's default; BLE serves one only
